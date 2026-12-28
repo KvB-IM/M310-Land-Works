@@ -1,5 +1,25 @@
 // M310 Land Works — minimal vanilla JS
 (function () {
+  // Meta Pixel. Paste the numeric Pixel ID between the quotes to switch tracking
+  // on for every page. While it is empty nothing is loaded from Facebook.
+  var META_PIXEL_ID = '';
+  if (META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', META_PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }
+
+  document.querySelectorAll('[data-year]').forEach(function (el) {
+    el.textContent = String(new Date().getFullYear());
+  });
+
   // Mobile nav toggle
   var burger = document.getElementById('navToggle');
   var menu = document.getElementById('mobileMenu');
@@ -24,8 +44,17 @@
   // Capture UTM params into hidden lead-form fields (Meta Ads tracking)
   try {
     var params = new URLSearchParams(window.location.search);
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
-      var v = params.get(k) || '';
+    var utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    var utm = {};
+    utmKeys.forEach(function (k) { if (params.get(k)) utm[k] = params.get(k); });
+    // Ads usually land on a page without a form, so remember the tags for the
+    // rest of the visit. Storage can be blocked; the current URL still works then.
+    try {
+      if (Object.keys(utm).length) sessionStorage.setItem('m310_utm', JSON.stringify(utm));
+      else utm = JSON.parse(sessionStorage.getItem('m310_utm')) || {};
+    } catch (e) {}
+    utmKeys.forEach(function (k) {
+      var v = utm[k] || '';
       document.querySelectorAll('input[name="' + k + '"]').forEach(function (el) { el.value = v; });
     });
   } catch (e) {}
@@ -77,6 +106,7 @@
           form.classList.add('hidden');
           if (success) {
             success.classList.remove('hidden');
+            success.focus({ preventScroll: true });
             success.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         })

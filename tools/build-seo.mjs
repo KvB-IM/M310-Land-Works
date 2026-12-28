@@ -66,7 +66,7 @@ function businessNode() {
     hasMap: `https://www.google.com/maps?q=${encodeURIComponent(
       `${BUSINESS.street}, ${BUSINESS.city}, ${BUSINESS.region} ${BUSINESS.postal}`
     )}`,
-    image: `${ORIGIN}/assets/img/og-image.jpg`,
+    image: `${ORIGIN}/assets/img/share.jpg`,
     logo: `${ORIGIN}/assets/logo-m310.svg`,
     areaServed,
     // Duplicated as serviceArea because different consumers read one or the other.
@@ -174,7 +174,7 @@ function faqNode(path, faqs) {
 
 /* ------------------------------------------------------------------ pages */
 
-const HOME = { path: '/', title: 'Land Clearing in North Augusta & Aiken | M310 Land Works' };
+const HOME = { name: 'Home', path: '/', title: 'Land Clearing in North Augusta & Aiken | M310 Land Works' };
 
 const PAGES = [
   {

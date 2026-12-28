@@ -54,6 +54,12 @@ const LEAD_FIELDS = {
   brand: 'Brand',
 };
 
+const FIELD_ERRORS = {
+  full_name: 'Please enter your name.',
+  phone: 'Please enter a phone number with its area code.',
+  email: 'Please check the email address.',
+};
+
 const UTM_FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
 export default async function handler(req, res) {
@@ -90,10 +96,14 @@ export default async function handler(req, res) {
 
   const errors = [];
   if (!lead.full_name) errors.push('full_name');
-  if (!lead.phone) errors.push('phone');
+  // Ten digits or more, so there is always a number the crew can call back.
+  if ((lead.phone || '').replace(/\D/g, '').length < 10) errors.push('phone');
   if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email)) errors.push('email');
   if (errors.length) {
-    return json(res, { error: 'Please check the highlighted fields.', fields: errors }, 400);
+    return json(res, { error: errors.map((field) => FIELD_ERRORS[field]).join(' '), fields: errors }, 400);
+  }
+  if (lead.consent !== 'Yes') {
+    return json(res, { error: 'Please tick the box agreeing to be contacted.', fields: ['consent'] }, 400);
   }
 
   const clientIp = header(req, 'x-forwarded-for')?.split(',')[0].trim() || null;
@@ -162,7 +172,9 @@ export default async function handler(req, res) {
   }
 
   // Best-effort courtesy reply to the property owner. Never fails the request.
-  if (AUTOREPLY && lead.email) {
+  // Only after a passed Turnstile check: otherwise a script could use this form
+  // to make us email any address it likes.
+  if (AUTOREPLY && lead.email && turnstile.status === 'passed') {
     try {
       await sendAutoReply(lead);
     } catch (err) {
@@ -376,9 +388,10 @@ function htmlBody(rows, context, record) {
     .join('');
 
   // Tap targets first: on a phone these two buttons are the whole point.
+  const phoneDigits = lead.phone.replace(/[^\d+]/g, '');
   const actions = [
-    `<a href="${PHONE_HREF}" style="display:inline-block;background:${ORANGE};color:#ffffff;font:700 14px/1 ${SANS};text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:14px 22px;border-radius:6px">Call ${esc(
-      PHONE_DISPLAY
+    `<a href="tel:${esc(phoneDigits)}" style="display:inline-block;background:${ORANGE};color:#ffffff;font:700 14px/1 ${SANS};text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:14px 22px;border-radius:6px">Call ${esc(
+      lead.phone
     )}</a>`,
     lead.email
       ? `<a href="mailto:${esc(lead.email)}" style="display:inline-block;background:#ffffff;color:${INK};font:700 14px/1 ${SANS};text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:13px 21px;border:1px solid ${INK};border-radius:6px">Reply by Email</a>`
@@ -387,8 +400,6 @@ function htmlBody(rows, context, record) {
     .filter(Boolean)
     .map((button) => `<td style="padding:0 8px 8px 0">${button}</td>`)
     .join('');
-
-  const phoneDigits = lead.phone.replace(/[^\d+]/g, '');
 
   return `<!DOCTYPE html>
 <html><body style="margin:0;padding:0;background:#EFEBE6">
@@ -550,9 +561,9 @@ function isSameSite(req) {
     return false;
   }
   // The apex redirects to www, so compare registrable host, not the exact one.
+  // Preview deployments pass this too: they post to their own host.
   const self = (header(req, 'host') || '').toLowerCase();
   if (bareHost(host) === bareHost(self)) return true;
-  if (host.endsWith('.vercel.app')) return true;
   return ALLOWED_HOSTS.includes(host);
 }
 

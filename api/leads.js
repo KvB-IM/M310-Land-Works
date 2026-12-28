@@ -5,6 +5,7 @@
 // in LEADS_ADMIN_KEY; if that variable is unset the route refuses to run at all.
 //
 //   /api/leads?key=…                       newest 50, each with its details
+//   /api/leads?key=…&offset=50             the 50 after those
 //   /api/leads?key=…&prefix=leads/2026/08  one month
 //   /api/leads?key=…&full=1                same, but every stored field
 //   /api/leads?key=…&format=csv            flattened export for a spreadsheet
@@ -74,21 +75,21 @@ export default async function handler(req, res) {
   if (pathname) return one(res, pathname);
 
   const prefix = searchParams.get('prefix') || 'leads/';
-  const limit = clampInt(searchParams.get('limit'), 50, 1, 1000);
-  const listing = await list({ prefix, limit, cursor: searchParams.get('cursor') || undefined });
+  const asCsv = searchParams.get('format') === 'csv';
+  const maxRows = asCsv ? MAX_CSV_ROWS : 1000;
+  const limit = clampInt(searchParams.get('limit'), asCsv ? MAX_CSV_ROWS : 50, 1, maxRows);
+  const offset = clampInt(searchParams.get('offset'), 0, 0, Number.MAX_SAFE_INTEGER);
 
-  // list() returns ascending pathnames; our names are timestamped, so reversing
-  // puts the newest lead first.
-  const blobs = [...listing.blobs].reverse();
+  const all = await listNewestFirst(prefix);
+  const blobs = all.slice(offset, offset + limit);
 
-  if (searchParams.get('format') === 'csv') return csv(res, blobs.slice(0, MAX_CSV_ROWS));
+  if (asCsv) return csv(res, blobs);
 
   // Opt back in to the cheap names-only listing.
   if (isTrue(searchParams.get('index'))) {
     return json(res, {
       count: blobs.length,
-      hasMore: listing.hasMore,
-      cursor: listing.cursor ?? null,
+      ...paging(all.length, offset + blobs.length),
       leads: blobs.map((blob) => ({
         pathname: blob.pathname,
         uploadedAt: blob.uploadedAt,
@@ -103,11 +104,27 @@ export default async function handler(req, res) {
 
   return json(res, {
     count: hydrated.length,
-    truncated: blobs.length > page.length ? blobs.length - page.length : 0,
-    hasMore: listing.hasMore,
-    cursor: listing.cursor ?? null,
+    ...paging(all.length, offset + page.length),
     leads: hydrated.map(({ pathname, record }) => ({ pathname, ...shape(record) })),
   });
+}
+
+// list() returns ascending pathnames, one page at a time, so the newest leads are
+// on the last page. Our names are timestamped: read every page of names, then
+// sort descending.
+async function listNewestFirst(prefix) {
+  const blobs = [];
+  let cursor;
+  do {
+    const page = await list({ prefix, limit: 1000, cursor });
+    blobs.push(...page.blobs);
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+  return blobs.sort((a, b) => (a.pathname < b.pathname ? 1 : a.pathname > b.pathname ? -1 : 0));
+}
+
+function paging(total, next) {
+  return { total, hasMore: next < total, nextOffset: next < total ? next : null };
 }
 
 // Reads each blob body, concurrency-limited. Unreadable blobs are dropped rather

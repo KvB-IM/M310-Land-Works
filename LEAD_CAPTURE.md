@@ -107,7 +107,8 @@ gated on `LEADS_ADMIN_KEY`. Leave that variable unset and the endpoint returns
 503 and does nothing.
 
 ```
-/api/leads?key=…                        newest 50, as a JSON index
+/api/leads?key=…                        newest 50
+/api/leads?key=…&offset=50              the 50 after those
 /api/leads?key=…&prefix=leads/2026/08   one month
 /api/leads?key=…&limit=200&format=csv   spreadsheet export (max 250 rows)
 /api/leads?key=…&pathname=leads/…json   one full record
@@ -133,6 +134,10 @@ separate index.
   warning banner in the email. This only annotates; it never rejects, so a fast
   real person is never lost.
 - **Origin check** — cross-origin POSTs are refused.
+- **Required fields** — the server rejects a submission without a name, a phone
+  number of at least ten digits, or the consent tick.
+- **Auto-reply** — only sent when Turnstile returned `passed`, so the form cannot
+  be used to email arbitrary addresses.
 - **Field allowlist** — only the known form fields are persisted, capped at 5,000
   characters each and 32 KB per request. Extra keys in the payload are discarded.
 - **Escaping** — every value is HTML-escaped into the email, and the subject is

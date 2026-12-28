@@ -128,31 +128,22 @@ Ranked by impact:
    post photos.
 2. **Reviews.** Volume and recency drive both local ranking and whether an
    assistant treats the business as real. Also unlocks the rating schema above.
-3. **The phone number in the images.** See below — this is a live inconsistency.
-4. **Citations.** Consistent NAP on Bing Places, Apple Business Connect, Yelp and
+3. **Citations.** Consistent NAP on Bing Places, Apple Business Connect, Yelp and
    trade directories.
-5. **Location pages.** The natural next content step: `/land-clearing-augusta-ga`,
+4. **Location pages.** The natural next content step: `/land-clearing-augusta-ga`,
    `/land-clearing-aiken-sc` and so on, each with genuinely local content. Do not
    spin up near-duplicate pages per town — thin doorway pages are penalised.
 
-## Known issue: old phone number baked into images
+## Images
 
-The `slick_*` hero graphics have **(803) 634-1616 rendered into the image itself**,
-and brand as "M310 **Land Clearing**" rather than "Land Works". Verified in
-`slick_A4` and `slick_A2`; the rest of the set very likely matches.
+Photos must not have a phone number or slogan in them: text in an image cannot be
+updated with the site. The files in `assets/img/` are cached for a year, so give a
+replacement image a new file name.
 
-Text on the site is fully updated, but these cannot be fixed by editing code — the
-graphics need re-exporting. Affected pages:
+The homepage job gallery and testimonials were removed because they held
+placeholder content. Add them back only with real job photos and real reviews.
 
-| Image | Used as hero on |
-| --- | --- |
-| `slick_A1` | `/yard-cleanup`, `/small-demolition` |
-| `slick_A2` | `/services`, `/grading` |
-| `slick_A3` | `/storm-debris` |
-| `slick_A4` | `/land-clearing`, `/brush-clearing` |
-| `slick_R2` | `/about` |
-| `slick_R1` | unused — safe to delete |
+## Styles
 
-Until they are replaced, eight pages show visitors a disconnected phone number,
-and Google may read the conflicting number via image OCR. Both `.webp` and `.jpg`
-versions of each need updating.
+`assets/tailwind.css` is generated. After using a new Tailwind class, run
+`npm run css` and raise the `?v=` number on the stylesheet links.

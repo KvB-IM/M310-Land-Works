@@ -1,6 +1,11 @@
 qa_shots/
 .git/
-BUILD_SUMMARY.md
+
+# Internal notes and build sources, not web pages.
+*.md
+.env.example
+tailwind.config.js
+tw-input.css
 
 # CRM email templates. Not part of the site — without this they would be served
 # as public pages (e.g. /crm/zoho-lead-confirmation.html) and could get indexed.
