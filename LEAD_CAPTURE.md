@@ -118,6 +118,12 @@ The key also works as `Authorization: Bearer …`. Blobs are stored at
 `leads/YYYY/MM/<timestamp>-<name>.json`, so they sort chronologically with no
 separate index.
 
+## Marketing texts
+
+The second, optional checkbox is stored as `sms_marketing: "Yes"` when ticked and
+is absent otherwise. Only send marketing texts to leads that have it. The required
+checkbox (`consent`) covers messages about the customer's own request only.
+
 ## Spam handling
 
 - **Cloudflare Turnstile** — a real challenge widget on both forms. The site key

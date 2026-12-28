@@ -51,6 +51,7 @@ const LEAD_FIELDS = {
   property_size: 'Property size',
   message: 'Project details',
   consent: 'Consent to contact',
+  sms_marketing: 'Marketing texts opt-in',
   brand: 'Brand',
 };
 

@@ -17,7 +17,7 @@
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/img/favicon-180.png" />
-  <link rel="stylesheet" href="assets/tailwind.css?v=3" />
+  <link rel="stylesheet" href="assets/tailwind.css?v=4" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -182,8 +182,14 @@
           <div class="sm:col-span-2"><label class="block font-cond uppercase text-xs tracking-wide mb-1" for="c_msg">Message</label>
             <textarea id="c_msg" name="message" rows="4" class="w-full border border-black/20 rounded px-3 py-2.5"></textarea></div>
           <div class="sm:col-span-2 flex items-start gap-2">
-            <input id="c_consent" name="consent" type="checkbox" required class="mt-1 w-5 h-5" />
+            <input id="c_consent" name="consent" type="checkbox" required class="mt-1 w-5 h-5 shrink-0" />
             <label for="c_consent" class="text-sm text-charcoal/80">I agree to receive calls, texts and emails from M310 Land Works about my request. Message and data rates may apply. Reply STOP to opt out of texts. See our <a href="/privacy" target="_blank" rel="noopener" class="underline">Privacy Policy</a>.</label></div>
+          <!-- Separate from the box above and never required or pre-ticked: marketing
+               texts need their own opt-in. -->
+          <div class="sm:col-span-2 flex items-start gap-2">
+            <input id="c_sms_marketing" name="sms_marketing" type="checkbox" class="mt-1 w-5 h-5 shrink-0" />
+            <label for="c_sms_marketing" class="text-sm text-charcoal/80">Optional: send me marketing texts too, such as offers and seasonal reminders. By ticking this box I agree to receive recurring marketing texts from M310 Land Works, which may be sent by automated technology, at the number above. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.</label>
+          </div>
           <!-- Cloudflare Turnstile. The site key is public by design; the secret
                lives only in the TURNSTILE_SECRET_KEY env var on the server. -->
           <div class="sm:col-span-2">
