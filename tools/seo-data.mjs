@@ -29,8 +29,8 @@ export const BUSINESS = {
   region: 'SC',
   postal: '29841',
   country: 'US',
-  lat: 33.5018,
-  lon: -81.9651,
+  lat: 33.5308,
+  lon: -81.9462,
   priceRange: '$$',
   // From the privacy policy: "approximately a 40-mile radius of North Augusta,
   // South Carolina, serving customers in South Carolina and Georgia."
