@@ -1,6 +1,13 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/land-clearing-services", "has": [{ "type": "host", "value": "(?:www\\.)?m310landclearing\\.com" }], "destination": "https://www.m310landworks.com/land-clearing", "permanent": true },
+    { "source": "/storm-debris-removal", "has": [{ "type": "host", "value": "(?:www\\.)?m310landclearing\\.com" }], "destination": "https://www.m310landworks.com/storm-debris", "permanent": true },
+    { "source": "/yard-clean-up-services", "has": [{ "type": "host", "value": "(?:www\\.)?m310landclearing\\.com" }], "destination": "https://www.m310landworks.com/yard-cleanup", "permanent": true },
+    { "source": "/contact-us", "has": [{ "type": "host", "value": "(?:www\\.)?m310landclearing\\.com" }], "destination": "https://www.m310landworks.com/contact", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "(?:www\\.)?m310landclearing\\.com" }], "destination": "https://www.m310landworks.com/", "permanent": true }
+  ],
   "functions": {
     "api/*.js": {
       "maxDuration": 15
