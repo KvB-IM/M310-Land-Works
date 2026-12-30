@@ -75,7 +75,7 @@ export const SERVICES = [
     name: 'Storm Debris Removal',
     label: 'Storm Debris Removal',
     description:
-      'Removal of downed trees, limbs and wind-blown debris after a storm, with 24/7 response for blocked drives and hazards.',
+      'Removal of downed trees, limbs and wind-blown debris after a storm, including blocked driveways.',
   },
   {
     slug: 'yard-cleanup',
@@ -99,8 +99,8 @@ export const SERVICES = [
 // Written to answer what someone actually asks an assistant ("how much does
 // land clearing cost near Augusta?"), because a direct question-and-answer pair
 // is the most extractable format there is. Answers stay inside what the site
-// already claims: free on-site estimates, the ~40-mile service area, 7-day
-// availability with 24/7 storm response, and tracked skid steers / forestry
+// already claims: free on-site estimates, the ~40-mile service area, Monday to
+// Friday 9-to-5 hours, and tracked skid steers / forestry
 // mulchers as the equipment.
 //
 // No prices, no timelines in days, no licence or insurance claims — none of
@@ -138,7 +138,7 @@ export const FAQS = {
     },
     {
       q: 'How soon can you start?',
-      a: `That depends on the size of the job and what is already booked, so the fastest way to find out is to ask. Call (803) 989-0031 — we answer seven days a week, and storm damage gets a 24/7 response.`,
+      a: `That depends on the size of the job and what is already booked, so the fastest way to find out is to ask. Call (803) 989-0031, Monday to Friday, 9 AM to 5 PM.`,
     },
   ],
 
@@ -190,8 +190,8 @@ export const FAQS = {
 
   'storm-debris': [
     {
-      q: 'Do you do emergency storm debris removal?',
-      a: 'Yes — storm work is on a 24/7 response. If a tree is across your drive, leaning on a structure or blocking access, call (803) 989-0031 rather than filling in the form, because the phone reaches us fastest.',
+      q: 'Do you do storm debris removal?',
+      a: 'Yes. We clear fallen trees, limbs and debris from driveways, yards and lots. Call (803) 989-0031 Monday to Friday, 9 AM to 5 PM, or send the form any time. If a tree has hit a power line or someone is in danger, call 911 or your power company first.',
     },
     {
       q: 'Can you remove a tree that fell on my driveway or fence?',
@@ -270,6 +270,6 @@ export const FAQS = {
 //   hasCredential / insurance  No licence or insurance status was stated. This is
 //                              one of the most-asked questions for this trade, so
 //                              adding it truthfully would be high value.
-//   openingHours               Kept as the existing all-day spec, which reflects
-//                              the site's "7 days a week / 24/7 storm response".
+//   openingHours               Monday to Friday, 9 AM to 5 PM, confirmed by
+//                              the owner on 2026-12-30.
 // ---------------------------------------------------------------------------
