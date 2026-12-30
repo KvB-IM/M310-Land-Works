@@ -41,7 +41,7 @@ across the site, zero dangling `@id` references:
 
 | Node | Where | Why |
 | --- | --- | --- |
-| `LocalBusiness` + `GeneralContractor` | homepage, full | one authoritative copy; other pages reference its `@id` |
+| `LocalBusiness` + `HomeAndConstructionBusiness` | homepage, full | one authoritative copy; other pages reference its `@id` |
 | `WebSite` | homepage | ties the pages into one property |
 | `WebPage` / `ContactPage` / `AboutPage` / `CollectionPage` | every page | per-page identity |
 | `BreadcrumbList` | 10 pages | hierarchy, and rich-result breadcrumbs |

@@ -50,13 +50,13 @@ const areaServed = [
 
 function businessNode() {
   return {
-    '@type': ['LocalBusiness', 'GeneralContractor'],
+    '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
     '@id': ID.business,
     name: BUSINESS.name,
     legalName: BUSINESS.legalName,
     slogan: BUSINESS.slogan,
     description:
-      'Land clearing, grading, brush clearing, storm debris removal, yard cleanup and small demolition across the CSRA — North Augusta and Aiken, South Carolina, and Augusta, Grovetown, Evans and Martinez, Georgia.',
+      'Lot clearing and grading for new homes, plus smaller residential jobs — brush clearing, storm debris removal, yard cleanup and small demolition — across the CSRA — North Augusta and Aiken, South Carolina, and Augusta, Grovetown, Evans and Martinez, Georgia.',
     url: `${ORIGIN}/`,
     telephone: BUSINESS.phone,
     email: BUSINESS.email,
@@ -66,7 +66,7 @@ function businessNode() {
     hasMap: `https://www.google.com/maps?q=${encodeURIComponent(
       `${BUSINESS.street}, ${BUSINESS.city}, ${BUSINESS.region} ${BUSINESS.postal}`
     )}`,
-    image: `${ORIGIN}/assets/img/share.jpg`,
+    image: `${ORIGIN}/assets/img/share-homesite.jpg`,
     logo: `${ORIGIN}/assets/logo-m310.svg`,
     areaServed,
     // Duplicated as serviceArea because different consumers read one or the other.
@@ -82,7 +82,7 @@ function businessNode() {
     // Lets an assistant answer "what do they do?" without parsing prose.
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Land clearing and site work services',
+      name: 'Home site clearing and small land jobs',
       itemListElement: SERVICES.map((s) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', '@id': ID.service(s.slug), name: s.name, url: `${ORIGIN}/${s.slug}` },
@@ -174,7 +174,7 @@ function faqNode(path, faqs) {
 
 /* ------------------------------------------------------------------ pages */
 
-const HOME = { name: 'Home', path: '/', title: 'Land Clearing & Site Work in North Augusta | M310 Land Works' };
+const HOME = { name: 'Home', path: '/', title: 'Land Clearing & Home Site Prep in North Augusta | M310' };
 
 const PAGES = [
   {
