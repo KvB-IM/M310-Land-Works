@@ -174,7 +174,7 @@ function faqNode(path, faqs) {
 
 /* ------------------------------------------------------------------ pages */
 
-const HOME = { name: 'Home', path: '/', title: 'Land Clearing in North Augusta & Aiken | M310 Land Works' };
+const HOME = { name: 'Home', path: '/', title: 'Land Clearing & Site Work in North Augusta | M310 Land Works' };
 
 const PAGES = [
   {

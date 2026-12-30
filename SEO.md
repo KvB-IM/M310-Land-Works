@@ -87,6 +87,13 @@ appears in both groups rather than once.
 convention. It states the service area, the six services with URLs, and
 explicitly tells assistants **not to infer pricing**, since none is published.
 
+### Old domain
+
+`m310landclearing.com` is the previous site. `vercel.json` forwards its pages to the
+matching pages here, and anything else to the homepage. This does nothing until that
+domain is added to this Vercel project and its DNS points at Vercel. Keep the
+redirects for at least a year after that so Google can move its results across.
+
 ## Regenerating
 
 ```bash
