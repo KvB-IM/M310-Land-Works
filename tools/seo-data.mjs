@@ -54,7 +54,7 @@ export const SERVICES = [
     name: 'Land Clearing',
     label: 'Land Clearing',
     description:
-      'Tree, stump, root and vegetation removal using tracked skid steers and forestry mulchers — getting wooded and overgrown lots ready for a new home, and clearing smaller areas around existing homes.',
+      'Tree, stump, root and vegetation removal using tracked skid steers and forestry mulchers — getting wooded and overgrown lots ready for a new home.',
   },
   {
     slug: 'grading',
@@ -135,10 +135,6 @@ export const FAQS = {
     {
       q: 'Can you clear a lot for a new home?',
       a: 'Yes, new home sites are the work we focus on. We clear and grub the area for the house, driveway and yard so the lot is buildable, and we can grade it as part of the same job if it needs to drain properly before work starts. Tell us which trees you want to keep and we will work around them.',
-    },
-    {
-      q: 'Do you take small jobs?',
-      a: `Yes. You do not need acreage to call us. A few trees, some stumps, a strip of brush or part of a back yard is fine. ${ESTIMATE_SENTENCE}`,
     },
     {
       q: 'How soon can you start?',
