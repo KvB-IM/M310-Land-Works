@@ -21,7 +21,7 @@ export const ID = {
 export const BUSINESS = {
   name: 'M310 Land Works',
   legalName: 'M310 Land Works',
-  slogan: 'Clear the Way for Your Next Project',
+  slogan: 'Get Your Home Site Ready to Build',
   phone: '+18039890031',
   email: 'quote@m310landworks.com',
   street: '332 Edgefield Rd',
@@ -54,14 +54,14 @@ export const SERVICES = [
     name: 'Land Clearing',
     label: 'Land Clearing',
     description:
-      'Tree, stump, root and vegetation removal using tracked skid steers and forestry mulchers — turning overgrown or wooded property into clean, workable land for construction, reclamation or agriculture.',
+      'Tree, stump, root and vegetation removal using tracked skid steers and forestry mulchers — getting wooded and overgrown lots ready for a new home, and clearing smaller areas around existing homes.',
   },
   {
     slug: 'grading',
     name: 'Land Grading',
     label: 'Land Grading',
     description:
-      'Reshaping and levelling ground so it drains correctly and is ready to build, pave or plant on.',
+      'Levelling house pads, driveways and yards on residential lots, and sloping the ground so it drains away from the home.',
   },
   {
     slug: 'brush-clearing',
@@ -118,7 +118,7 @@ export const FAQS = {
   'land-clearing': [
     {
       q: 'How much does land clearing cost near Augusta?',
-      a: `There is no honest flat rate, because cost tracks acreage, how dense the growth is, tree size, terrain and how easily equipment can reach the work. A quarter-acre of light brush and five wooded acres with mature hardwood are completely different jobs. ${ESTIMATE_SENTENCE}`,
+      a: `There is no honest flat rate, because cost tracks acreage, how dense the growth is, tree size, terrain and how easily equipment can reach the work. A quarter-acre of light brush and a wooded home lot with mature hardwood are completely different jobs. ${ESTIMATE_SENTENCE}`,
     },
     {
       q: 'Do you clear land in Augusta, GA and across the state line?',
@@ -133,8 +133,12 @@ export const FAQS = {
       a: 'Either, depending on what suits your property. A forestry mulcher grinds growth into mulch that stays on site as ground cover, which controls erosion and costs less than hauling. Where you need the lot completely bare, we haul the material off instead. We will go through the trade-off with you at the estimate.',
     },
     {
-      q: 'Can you clear a lot for new construction?',
-      a: 'Yes — site prep for new construction is one of the most common reasons people call us. We clear and grub the footprint so the lot is buildable, and we can grade it in the same visit if it needs to drain properly before work starts.',
+      q: 'Can you clear a lot for a new home?',
+      a: 'Yes, new home sites are the work we focus on. We clear and grub the area for the house, driveway and yard so the lot is buildable, and we can grade it as part of the same job if it needs to drain properly before work starts. Tell us which trees you want to keep and we will work around them.',
+    },
+    {
+      q: 'Do you take small jobs?',
+      a: `Yes. You do not need acreage to call us. A few trees, some stumps, a strip of brush or part of a back yard is fine. ${ESTIMATE_SENTENCE}`,
     },
     {
       q: 'How soon can you start?',
