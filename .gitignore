@@ -1,7 +1,6 @@
 node_modules/
 qa_shots/
 out_check/
-tw-input.css
 .vercel
 .env
 .env.local
