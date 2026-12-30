@@ -74,9 +74,9 @@ function businessNode() {
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        opens: '00:00',
-        closes: '23:59',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '17:00',
       },
     ],
     // Lets an assistant answer "what do they do?" without parsing prose.
@@ -217,7 +217,7 @@ function faqSection(faqs) {
         <div class="space-y-3">
 ${items}
         </div>
-        <p class="text-charcoal/70 mt-8">Still not sure? Call <a href="tel:${BUSINESS.phone}" class="text-orange-deep font-semibold" aria-label="Call M310 Land Works at 803-989-0031">(803) 989-0031</a> and ask — we answer seven days a week.</p>
+        <p class="text-charcoal/70 mt-8">Still not sure? Call <a href="tel:${BUSINESS.phone}" class="text-orange-deep font-semibold" aria-label="Call M310 Land Works at 803-989-0031">(803) 989-0031</a> and ask. We answer Monday to Friday, 9 AM to 5 PM.</p>
       </div>
     </section>
     ${FAQ_END}`;

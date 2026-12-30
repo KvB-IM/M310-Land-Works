@@ -324,7 +324,7 @@ async function sendAutoReply(lead) {
         `Hi ${firstName},\n\n` +
         'Thanks for reaching out to M310 Land Works. We have your request and someone from our ' +
         'crew will call you shortly to schedule your free on-site estimate.\n\n' +
-        `Need us sooner? Call ${PHONE_DISPLAY}. We answer 7 days a week, with 24/7 storm response.\n\n` +
+        `Need us sooner? Call ${PHONE_DISPLAY}. We answer Monday to Friday, 9 AM to 5 PM.\n\n` +
         'M310 Land Works\n332 Edgefield Rd, North Augusta, SC 29841\n',
       html: autoReplyHtml(firstName),
     }),
@@ -481,7 +481,7 @@ function autoReplyHtml(firstName) {
       <tr><td style="padding:28px 24px 8px">
         <div style="font:700 22px/1.3 ${SANS};color:${INK}">Thanks, ${esc(firstName)} — we got it.</div>
         <p style="font:15px/1.65 ${SANS};color:${CHARCOAL};margin:14px 0 0">Someone from our crew will call you shortly to schedule your <strong>free on-site estimate</strong>. No obligation, no pressure.</p>
-        <p style="font:15px/1.65 ${SANS};color:${CHARCOAL};margin:14px 0 0">Need us sooner? We answer 7 days a week, with 24/7 storm response.</p>
+        <p style="font:15px/1.65 ${SANS};color:${CHARCOAL};margin:14px 0 0">Need us sooner? We answer Monday to Friday, 9 AM to 5 PM.</p>
       </td></tr>
       <tr><td style="padding:20px 24px 28px">
         <a href="${PHONE_HREF}" style="display:inline-block;background:${ORANGE};color:#ffffff;font:700 15px/1 ${SANS};text-transform:uppercase;letter-spacing:.05em;text-decoration:none;padding:15px 26px;border-radius:6px">Call ${esc(
