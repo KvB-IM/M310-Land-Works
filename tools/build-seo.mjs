@@ -56,7 +56,7 @@ function businessNode() {
     legalName: BUSINESS.legalName,
     slogan: BUSINESS.slogan,
     description:
-      'Lot clearing and grading for new homes, plus smaller residential jobs — brush clearing, storm debris removal, yard cleanup and small demolition — across the CSRA — North Augusta and Aiken, South Carolina, and Augusta, Grovetown, Evans and Martinez, Georgia.',
+      'Lot clearing and grading for new homes, plus brush clearing, storm debris removal, yard cleanup and small demolition across the CSRA — North Augusta and Aiken, South Carolina, and Augusta, Grovetown, Evans and Martinez, Georgia.',
     url: `${ORIGIN}/`,
     telephone: BUSINESS.phone,
     email: BUSINESS.email,
@@ -82,7 +82,7 @@ function businessNode() {
     // Lets an assistant answer "what do they do?" without parsing prose.
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Home site clearing and small land jobs',
+      name: 'Home site clearing and land services',
       itemListElement: SERVICES.map((s) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', '@id': ID.service(s.slug), name: s.name, url: `${ORIGIN}/${s.slug}` },
